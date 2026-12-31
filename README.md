@@ -15,6 +15,7 @@ ir</a>
 + **Easy**
 + **Fast**
 + **Type-hinted**
++ **MCP server** for AI clients (Claude, Cursor, ...)
 
 ### Installation
 
@@ -40,11 +41,34 @@ contact = post.contact()
 print(contact)
 ```
 
+### MCP Server (AI clients)
+
+Search Divar from Claude Desktop, Claude Code, Cursor, or any other
+[Model Context Protocol](https://modelcontextprotocol.io) client.
+The server runs locally over stdio and exposes public, read-only tools:
+`search_posts`, `get_post`, `list_places`, and `list_categories`.
+No login or contact details are exposed.
+
+```json
+{
+  "mcpServers": {
+    "divar": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/amirfabo/divar[mcp]", "divar-mcp"]
+    }
+  }
+}
+```
+
+See [MCP documentation](https://github.com/amirfabo/divar/tree/main/docs/mcp.md)
+for Claude Desktop, Cursor, and Claude Code setup.
+
 ### Documentation
 
 Use the links below to read usage with examples:
 - [Methods](https://github.com/amirfabo/divar/tree/main/docs/methods.md)
 - [Types](https://github.com/amirfabo/divar/tree/main/docs/types.md)
+- [MCP Server](https://github.com/amirfabo/divar/tree/main/docs/mcp.md)
 
 ### Support
 

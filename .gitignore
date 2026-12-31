@@ -102,3 +102,6 @@ ENV/
 
 #Sessions
 *.session
+
+#Github
+.patch

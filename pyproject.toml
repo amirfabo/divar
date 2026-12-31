@@ -18,8 +18,18 @@ dependencies = [
 keywords = [
     "api",
     "divar",
-    "client"
+    "client",
+    "mcp",
+    "model-context-protocol"
 ]
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=2,<3"
+]
+
+[project.scripts]
+divar-mcp = "divar.mcp_server:main"
 
 [project.urls]
 Homepage = "https://github.com/amirfabo/divar"
