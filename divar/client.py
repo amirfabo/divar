@@ -502,7 +502,9 @@ class Client:
             raise
 
         sections = data['sections']
-        web_engage = data['webengage']
+        # Divar removed the "webengage" object from the post response;
+        # fall back gracefully so older payloads still parse.
+        web_engage = data.get('webengage') or {}
         seo = data['seo']
         web_info = seo['web_info']
 
@@ -592,7 +594,7 @@ class Client:
 
         postfull = PostFull(
             client=self,
-            token=web_engage['token'],
+            token=web_engage.get('token', token),
             categories=categories,
             title=web_info['title'],
             publish_date=JalaliDateTime.strptime(publish_text, "%d %B %Y، %H:%M", locale="fa").to_gregorian(),
@@ -603,7 +605,7 @@ class Client:
             district=web_info['district_persian'],
             data=data_list,
             description=description,
-            image_count=web_engage['image_count'],
+            image_count=web_engage.get('image_count', len(images)),
             images=images,
         )
         postfull.set_contact_uuid(data['contact']['contact_uuid'])
